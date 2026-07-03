@@ -11,19 +11,10 @@ const controls = {
   fullscreen: document.querySelector("[data-fullscreen]"),
   reset: document.querySelector("[data-reset]"),
   status: document.querySelector("[data-status]"),
-  timer: document.querySelector("[data-timer]"),
-  directionLabel: document.querySelector("[data-direction-label]"),
   speedOutput: document.querySelector("[data-speed-output]"),
   widthOutput: document.querySelector("[data-width-output]"),
   contrastOutput: document.querySelector("[data-contrast-output]"),
   durationOutput: document.querySelector("[data-duration-output]"),
-};
-
-const directionNames = {
-  right: "Rightward",
-  left: "Leftward",
-  up: "Upward",
-  down: "Downward",
 };
 
 let state = {
@@ -51,7 +42,6 @@ function updateOutputs() {
   controls.widthOutput.value = `${settings.stripeWidth} px`;
   controls.contrastOutput.value = `${settings.contrast}%`;
   controls.durationOutput.value = settings.duration === 0 ? "不限时" : `${settings.duration} s`;
-  controls.directionLabel.textContent = directionNames[state.direction];
 }
 
 function resizeCanvas() {
@@ -94,18 +84,10 @@ function draw() {
   }
 }
 
-function formatElapsed(seconds) {
-  const safeSeconds = Math.max(0, Math.floor(seconds));
-  const minutes = String(Math.floor(safeSeconds / 60)).padStart(2, "0");
-  const rest = String(safeSeconds % 60).padStart(2, "0");
-  return `${minutes}:${rest}`;
-}
-
 function updateTimer(timestamp) {
   const elapsed = state.running
     ? state.elapsedBeforePause + (timestamp - state.startedAt) / 1000
     : state.elapsedBeforePause;
-  controls.timer.textContent = formatElapsed(elapsed);
 
   const duration = Number(controls.duration.value);
   if (state.running && duration > 0 && elapsed >= duration) {
@@ -155,7 +137,6 @@ function reset() {
   state.offset = 0;
   state.elapsedBeforePause = 0;
   controls.status.textContent = "Ready";
-  controls.timer.textContent = "00:00";
   draw();
 }
 
